@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anuncio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <nav>
+            <a class="botao" href="#">Home</a>
+            <a class="botao" href="#">About</a>
+            <a class="botao" href="#">Contact</a>
+        </nav>
+    </header>
+
+    <main>
+        <form action="#" method="post">
+
+            <section class="conteiner1">
+                <div id="table">
+                    <fieldset class="tabela">
+                        <legend>Anuncio</legend>
+                        <input type="text" name="anuncio" id="anuncio" required placeholder="Marca, modelo e o ano">
+                    </fieldset>
+
+                    <fieldset class="tabela">
+                        <legend>Marca</legend>
+                        <input type="text" name="marca" required id="marca" placeholder="Modelo do Veiculo">
+                    </fieldset>
+
+                    <fieldset class="tabela">
+                        <legend>Modelo</legend>
+                        <input type="text" name="modelo" required id="modelo" placeholder="Modelo do Veiculo">
+                    </fieldset>
+
+                    <fieldset class="tabela">
+                        <legend>Km</legend>
+                        <input type="number" name="kilometragem" required id="kilometragem"
+                            placeholder="Hodômetro atual">
+                    </fieldset>
+
+                    <fieldset class="tabela">
+                        <legend>Preço</legend>
+                        <input type="number" name="preco" required id="preco" placeholder="Valor do Veiculo">
+                    </fieldset>
+
+                    <fieldset class="tabela">
+                        <legend>Contato</legend>
+                        <input type="tel" name="telefone" required id="telefone" minlength="11"
+                            placeholder="(DD)X XXXX-XXXX">
+                    </fieldset>
+                </div>
+
+                <fieldset class="upload-fotos">
+                    <label for="fotos">Fotos do Veículo (selecione várias)</label>
+                    <input type="file" required id="fotos" name="fotos_veiculo" multiple accept="image/png, image/jpeg">
+                </fieldset>
+
+                <div class="desc">
+                    <label class="descricao" for="descricao">Descrição<textarea required id="descricao" name="descricao"
+                            rows="3"
+                            placeholder="Fale um pouco sobre o veículo, seu estado de conservação, histórico de manutenções, opcionais e qualquer outro detalhe importante..."></textarea></label>
+                </div>
+
+            </section>
+
+            <div class="conteiner2">
+                <fieldset class="item1">
+                    <legend>Condições e Histórico</legend>
+                    <label>
+                        <input type="checkbox" name="aceita_troca"> Aceita troca
+                    </label>
+                    <label>
+                        <input type="checkbox" name="revisado_concessionaria"> Revisado em concessionária
+                    </label>
+                    <label>
+                        <input type="checkbox" name="sem_leilao_sinistro"> Sem passagem por leilão/sinistro
+                    </label>
+                    <label>
+                        <input type="checkbox" name="manual_chave_reserva"> Com manual e chave reserva
+                    </label>
+                </fieldset>
+
+                <fieldset class="item">
+                    <legend>Tipo de Câmbio</legend>
+                    <label>
+                        <input type="radio" name="cambio" value="manual" id="cambioManual">
+                        Manual
+                    </label>
+                    <label>
+                        <input type="radio" name="cambio" value="automatico" id="cambioAuto">
+                        Automático
+                    </label>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Carroceria</legend>
+                    <label>
+                        <input type="radio" name="carroceria" value="hatch"> Hatch
+                    </label>
+                    <label>
+                        <input type="radio" name="carroceria" value="seda"> Sedã
+                    </label>
+                    <label>
+                        <input type="radio" name="carroceria" value="suv"> SUV
+                    </label>
+                    <label>
+                        <input type="radio" name="carroceria" value="picape"> Picape
+                    </label>
+                </fieldset>
+                <fieldset class="item4">
+                    <legend>Motorização</legend>
+                    <label><input type="radio" name="motor" value="1.0"> 1.0</label>
+                    <label><input type="radio" name="motor" value="1.4"> 1.4</label>
+                    <label><input type="radio" name="motor" value="1.6"> 1.6</label>
+                    <label><input type="radio" name="motor" value="2.0"> 2.0 ou mais</label>
+                    <label><input type="radio" name="motor" value="turbo"> Turbo</label>
+                </fieldset>
+
+
+                <fieldset>
+                    <legend>Situação do Veículo</legend>
+                    <label>
+                        <input type="checkbox" name="ipva_pago" id="ipva_pago"> IPVA Pago
+                    </label>
+                    <label>
+                        <input type="checkbox" name="unico_dono" id="unico_dono"> Único Dono
+                    </label>
+                    <label>
+                        <input type="checkbox" name="laudo_cautelar" id="laudo_cautelar"> Com Laudo Cautelar
+                    </label>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Combustível</legend>
+                    <label>
+                        <input type="checkbox" name="combustivel" value="flex"> Flex
+                    </label>
+                    <label>
+                        <input type="checkbox" name="combustivel" value="gasolina"> Gasolina
+                    </label>
+                    <label>
+                        <input type="checkbox" name="combustivel" value="diesel"> Diesel
+                    </label>
+                    <label>
+                        <input type="checkbox" name="combustivel" value="gnv"> GNV
+                    </label>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Número de Portas</legend>
+                    <label><input type="radio" name="portas" value="2"> 2 portas</label>
+                    <label><input type="radio" name="portas" value="4"> 4 portas</label>
+                </fieldset>
+
+                <fieldset class="item7">
+                    <legend>Opcionais e Conforto</legend>
+                    <label>
+                        <input type="checkbox" name="ar_condicionado" id="ar_condicionado"> Ar-condicionado
+                    </label>
+                    <label>
+                        <input type="checkbox" name="airbag" id="airbag"> Airbag
+                    </label>
+                    <label>
+                        <input type="checkbox" name="direcao_hidraulica" id="direcao_hidraulica"> Direção
+                        Hidráulica/Elétrica
+                    </label>
+                    <label>
+                        <input type="checkbox" name="vidros_eletricos" id="vidros_eletricos"> Vidros Elétricos
+                    </label>
+                    <label>
+                        <input type="checkbox" name="travas_eletricas" id="travas_eletricas"> Travas Elétricas
+                    </label>
+                    <label>
+                        <input type="checkbox" name="freios_abs" id="freios_abs"> Freios ABS
+                    </label>
+                    <label>
+                        <input type="checkbox" name="multimidia" id="multimidia"> Central Multimídia
+                    </label>
+                    <label>
+                        <input type="checkbox" name="rodas_liga" id="rodas_liga"> Rodas de Liga Leve
+                    </label>
+                </fieldset>
+                <input type="reset" id="limpar" value="limpar">
+
+                <input type="submit" id="botao" value="Enviar" onclick="finaliza(event)">
+
+            </div>
+
+
+
+
+
+        </form>
+
+    </main>
+
+    <footer>
+        &copy; 2025 Oliveira
+    </footer>
+
+
+
+
+    <script src="backend.js"></script>
+
+
+</body>
+
+</html>

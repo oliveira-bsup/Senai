@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portfólio Oliveira</title>
+
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+    xintegrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+  <style>
+    /* * Definição da paleta de cores para fácil manutenção.
+     */
+    :root {
+      --cor-sidebar: #400F13;
+      --cor-conteudo-bg: #8C373E;
+      --cor-sobre-bg: #3B2826;
+      --cor-accordion: chocolate;
+      --cor-texto-claro: #ffffff;
+      --cor-texto-link: #f0f0f0;
+      --cor-texto-link-hover: #ffffff;
+      --cor-badge-skill: #3B2826; /* Azul do Bootstrap para badges */
+    }
+
+    body,
+    html {
+      height: 100%;
+    }
+    
+    html {
+      scroll-behavior: smooth; /* Para a rolagem suave ao clicar nos links */
+    }
+
+    /* * Container principal para ocupar a altura total.
+     */
+    .main-container {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    @media (min-width: 768px) {
+      .main-container {
+        flex-direction: row;
+      }
+    }
+
+    /* * Barra Lateral (Sidebar)
+     */
+    .sidebar {
+      background-color: var(--cor-sidebar);
+      color: var(--cor-texto-claro);
+      flex-shrink: 0;
+      /* Faz a sidebar ter scroll se o conteúdo for maior (ex: em celular) */
+      overflow-y: auto; 
+    }
+    
+    /* Garante que a sidebar fixe no desktop e tenha altura total */
+    @media (min-width: 768px) {
+        .sidebar {
+            height: 100vh;
+            position: sticky;
+            top: 0;
+        }
+    }
+
+
+    .sidebar-profile-img {
+      width: 150px;
+      height: 150px;
+      border: 3px solid var(--cor-sobre-bg);
+    }
+    
+    /* Estilo dos links de navegação da sidebar */
+    .sidebar-nav .nav-link {
+      color: var(--cor-texto-link);
+      background-color: transparent;
+      border: 1px solid transparent; /* Borda transparente para manter o alinhamento */
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem; /* Espaçamento entre ícone e texto */
+      margin: 0.25rem 0;
+      width: 100%;
+      padding: 0.5rem 1rem;
+      border-radius: 0.375rem; /* rounded-2 */
+    }
+    
+    .sidebar-nav .nav-link:hover {
+      background-color: var(--cor-sobre-bg);
+      color: var(--cor-texto-link-hover);
+      border-color: var(--cor-sobre-bg);
+    }
+    
+    /* Seção de Contato na Sidebar */
+    .sidebar-contact {
+      margin-top: 2rem;
+      border-top: 1px solid var(--cor-sobre-bg);
+      padding-top: 1.5rem;
+    }
+    
+    .sidebar-contact h6 {
+      color: var(--cor-texto-link);
+    }
+    
+    .sidebar-contact p {
+      color: var(--cor-texto-claro);
+      font-size: 0.9rem;
+      margin-bottom: 0.5rem;
+      word-break: break-word; /* Quebra o email se for muito longo */
+    }
+    
+    .sidebar-contact p i {
+      margin-right: 0.5rem;
+      width: 20px; /* Alinha os ícones */
+    }
+    
+    .sidebar-contact a {
+      color: var(--cor-texto-claro);
+      text-decoration: none;
+    }
+    
+    .sidebar-contact a:hover {
+      text-decoration: underline;
+    }
+
+
+    /* * Área de Conteúdo Principal
+     */
+    .main-content {
+      background-color: var(--cor-conteudo-bg);
+      color: var(--cor-texto-claro);
+      flex-grow: 1;
+      /* Permite scroll apenas no conteúdo em telas maiores */
+      overflow-y: auto;
+      height: 100vh;
+    }
+    
+    /* Garante que o scroll só apareça no conteúdo em telas md+ */
+    @media (max-width: 767.98px) {
+      .main-content {
+        height: auto; 
+      }
+    }
+    
+    /* Adiciona um padding-top para o 1º elemento âncora */
+    .main-content section[id] {
+        scroll-margin-top: 1rem; /* Espaço para não colar no topo ao rolar */
+    }
+
+    .sobre-mim {
+      background-color: var(--cor-sobre-bg);
+      border-radius: 10px;
+    }
+
+    /* * Seção de Skills
+     */
+    .skill-badge {
+      font-size: 1rem;
+      padding: 0.5em 0.75em;
+      background-color: var(--cor-badge-skill) !important; /* Força a cor */
+      color: var(--cor-texto-claro);
+    }
+    
+    .skill-category h5 {
+      color: var(--cor-texto-link);
+      border-bottom: 2px solid var(--cor-sobre-bg);
+      padding-bottom: 0.5rem;
+    }
+
+
+    /* * Seção de Cursos (Accordion)
+     */
+    .accordion-button {
+      background-color: var(--cor-accordion);
+      color: var(--cor-texto-claro);
+    }
+
+    /* Ícone do accordion (seta) */
+    .accordion-button::after {
+      filter: brightness(0) invert(1); /* Deixa a seta branca */
+    }
+
+    .accordion-button:not(.collapsed) {
+      background-color: var(--cor-accordion);
+      color: var(--cor-texto-claro);
+      opacity: 0.9;
+    }
+    
+    .accordion-button:focus {
+      box-shadow: 0 0 0 0.25rem rgba(210, 105, 30, 0.5); /* Sombra com a cor do accordion */
+    }
+
+    .accordion-item {
+      background-color: var(--cor-conteudo-bg);
+      border-color: rgba(255, 255, 255, 0.15);
+    }
+
+    .accordion-body {
+      color: var(--cor-texto-claro);
+    }
+    
+    /* * Seção de Projetos (Cards)
+     */
+    .card-projeto {
+        background-color: var(--cor-sidebar); /* Reutilizando cor */
+        color: var(--cor-texto-claro);
+        height: 100%; /* Faz os cards terem a mesma altura na linha */
+    }
+    
+    .card-projeto .text-body-secondary {
+        color: #adb5bd !important; /* Ajuste para o texto "Last updated" */
+    }
+
+  </style>
+</head>
+
+<body>
+  <!-- 
+    Layout principal usando container-fluid para largura total 
+    e 'row' para o sistema de grid.
+  -->
+  <div class="container-fluid p-0">
+    <div class="row g-0 main-container">
+
+      <!-- ======================== -->
+      <!--      Menu Lateral        -->
+      <!-- ======================== -->
+      <nav class="col-md-3 col-lg-2 p-3 sidebar">
+        <div class="text-center">
+          <img 
+            src="https://placehold.co/150x150/012E40/FFF?text=Eu" 
+            class="rounded-circle p-1 m-2 sidebar-profile-img"
+            alt="Foto de perfil de Oliveira">
+          <h5 class="text-center mt-2">Oliveira</h5>
+        </div>
+        
+        <!-- Links de Navegação -->
+        <ul class="nav flex-column sidebar-nav mt-4">
+          <li class="nav-item">
+            <a class="nav-link" href="#sobre-mim">
+              <i class="bi bi-person-fill"></i> Sobre Mim
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#skills">
+              <i class="bi bi-gear-fill"></i> Skills
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#cursos">
+              <i class="bi bi-book-fill"></i> Cursos
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#projetos">
+              <i class="bi bi-folder-fill"></i> Projetos
+            </a>
+          </li>
+        </ul>
+
+        <!-- Links Sociais -->
+        <div class="sidebar-contact text-center text-md-start">
+          <h6>Links Sociais</h6>
+          <a class="nav-link" href="https://github.com/oliveira-bsup" target="_blank" rel="noopener noreferrer">
+            <i class="bi bi-github"></i> Github
+          </a>
+          <a class="nav-link" href="#" target="_blank" rel="noopener noreferrer">
+            <i class="bi bi-linkedin"></i> Linkedin
+          </a>
+        </div>
+        
+        <!-- Contato -->
+        <div class="sidebar-contact text-center text-md-start">
+          <h6>Contato</h6>
+          <p>
+            <i class="bi bi-envelope-fill"></i>
+            <a href="mailto:seu-email@exemplo.com">seu-email@exemplo.com</a>
+          </p>
+          <p>
+            <i class="bi bi-telephone-fill"></i>
+            <a href="tel:+5511999998888">(11) 99999-8888</a> (Opcional)
+          </p>
+        </div>
+      </nav>
+
+      <!-- ======================== -->
+      <!--    Conteúdo Principal    -->
+      <!-- ======================== -->
+      <main class="col-md-9 col-lg-10 p-3 p-md-4 main-content">
+        
+        <!-- Seção Sobre Mim -->
+        <section class="sobre-mim p-3 p-md-4 mb-4" id="sobre-mim">
+          <h2>Sobre Mim</h2>
+          <p>
+            Olá! Sou um entusiasta de tecnologia buscando minha primeira oportunidade na área de TI.
+            Recentemente, tenho focado meus estudos em [Sua Área Principal, ex: Linux, Redes, Desenvolvimento Web] e estou animado(a) para aplicar meu conhecimento em um ambiente profissional.
+            Sou uma pessoa [Mencione 2 qualidades, ex: proativa, curiosa, organizada] e estou sempre buscando aprender coisas novas.
+            Neste portfólio, você encontrará os projetos e habilidades que desenvolvi durante meus estudos.
+          </p>
+        </section>
+
+        <!-- Seção Skills -->
+        <section class="mb-4" id="skills">
+          <h2>Skills</h2>
+          <div class="row mt-3">
+            <!-- Categoria 1 -->
+            <div class="col-md-6 col-lg-4 mb-3 skill-category">
+              <h5>Linguagens & Frameworks</h5>
+              <div class="d-flex flex-wrap gap-2 mt-2">
+                <span class="badge rounded-pill skill-badge">Python</span>
+                <span class="badge rounded-pill skill-badge">HTML5</span>
+                <span class="badge rounded-pill skill-badge">CSS3</span>
+                <span class="badge rounded-pill skill-badge">JavaScript</span>
+                <span class="badge rounded-pill skill-badge">Bootstrap</span>
+              </div>
+            </div>
+            
+            <!-- Categoria 2 -->
+            <div class="col-md-6 col-lg-4 mb-3 skill-category">
+              <h5>Sistemas & Ferramentas</h5>
+              <div class="d-flex flex-wrap gap-2 mt-2">
+                <span class="badge rounded-pill skill-badge">Linux (Ubuntu)</span>
+                <span class="badge rounded-pill skill-badge">Git</span>
+                <span class="badge rounded-pill skill-badge">Github</span>
+                <span class="badge rounded-pill skill-badge">Excel</span>
+                <span class="badge rounded-pill skill-badge">VS Code</span>
+              </div>
+            </div>
+            
+            <!-- Categoria 3 -->
+            <div class="col-md-6 col-lg-4 mb-3 skill-category">
+              <h5>Outros (Ex: Soft Skills)</h5>
+              <div class="d-flex flex-wrap gap-2 mt-2">
+                <span class="badge rounded-pill skill-badge">Resolução de Problemas</span>
+                <span class="badge rounded-pill skill-badge">Comunicação</span>
+                <span class="badge rounded-pill skill-badge">Inglês (Leitura)</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Seção Cursos (Accordion) -->
+        <section class="mb-4" id="cursos">
+          <h2>Cursos</h2>
+          <div class="accordion accordion-flush m-2" id="accordionFlushExample">
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                  data-bs-target="#flush-collapseOne" aria-expanded="false" aria-controls="flush-collapseOne">
+                  Nome do Curso (Ex: Linux Essentials)
+                </button>
+              </h2>
+              <div id="flush-collapseOne" class="accordion-collapse collapse" data-bs-parent="#accordionFlushExample">
+                <div class="accordion-body">
+                  <strong>Instituição:</strong> [Nome da Escola/Plataforma, ex: Udemy, DIO, Coursera]<br>
+                  <strong>Carga Horária:</strong> [X horas]<br>
+                  <strong>Principais aprendizados:</strong> Descreva aqui o que você aprendeu, ex: "Gerenciamento de arquivos, permissões, processos e comandos básicos do terminal."<br>
+                  <em>[Se tiver certificado, coloque o link aqui]</em>
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                  data-bs-target="#flush-collapseTwo" aria-expanded="false" aria-controls="flush-collapseTwo">
+                  Nome do Curso (Ex: Python para Análise de Dados)
+                </button>
+              </h2>
+              <div id="flush-collapseTwo" class="accordion-collapse collapse" data-bs-parent="#accordionFlushExample">
+                <div class="accordion-body">
+                  <strong>Instituição:</strong> [Nome da Escola/Plataforma]<br>
+                  <strong>Carga Horária:</strong> [X horas]<br>
+                  <strong>Principais aprendizados:</strong> "Manipulação de dados com Pandas, visualização com Matplotlib, e uso de Jupyter Notebooks."<br>
+                  <em>[Se tiver certificado, coloque o link aqui]</em>
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                  data-bs-target="#flush-collapseThree" aria-expanded="false" aria-controls="flush-collapseThree">
+                  Nome do Curso (Ex: Fundamentos de Front-End)
+                </button>
+              </h2>
+              <div id="flush-collapseThree" class="accordion-collapse collapse"
+                data-bs-parent="#accordionFlushExample">
+                <div class="accordion-body">
+                  <strong>Instituição:</strong> [Nome da Escola/Plataforma]<br>
+                  <strong>Carga Horária:</strong> [X horas]<br>
+                  <strong>Principais aprendizados:</strong> "Criação de sites responsivos com HTML5, CSS3, e introdução ao JavaScript para manipulação do DOM."<br>
+                  <em>[Se tiver certificado, coloque o link aqui]</em>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Seção Projetos -->
+        <section id="projetos">
+          <h2>Projetos</h2>
+          <div class="row">
+            <!-- Projeto 1 -->
+            <div class="col-lg-6 mb-3">
+              <div class="card card-projeto d-flex flex-column">
+                <img src="https://placehold.co/600x300/1B7F79/FFF?text=Meu+Projeto+1" class="card-img-top" alt="Placeholder do Projeto 1">
+                <div class="card-body d-flex flex-column">
+                  <h5 class="card-title">Título do Projeto 1</h5>
+                  <p class="card-text flex-grow-1">
+                    Este projeto resolve o [problema X]. Utilizei [Tecnologia A, B, C] para [o que ele faz].
+                    O maior desafio foi [descreva um desafio] e aprendi a [o que você aprendeu].
+                  </p>
+                  <a href="#" class="btn btn-outline-light mt-auto">Ver Repositório no Github</a>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Projeto 2 -->
+            <div class="col-lg-6 mb-3">
+              <div class="card card-projeto d-flex flex-column">
+                <img src="https://placehold.co/600x300/1B7F79/FFF?text=Meu+Projeto+2" class="card-img-top" alt="Placeholder do Projeto 2">
+                <div class="card-body d-flex flex-column">
+                  <h5 class="card-title">Título do Projeto 2</h5>
+                  <p class="card-text flex-grow-1">
+                    Este é um [tipo de projeto, ex: script de automação, website] que faz [X, Y, Z]. 
+                    Foi construído com [Tecnologia A, B] e está hospedado em [Onde, ex: Heroku, Vercel] (se estiver).
+                  </p>
+                  <a href="#" class="btn btn-outline-light mt-auto">Ver Demonstração</a>
+                </div>
+              </div>
+            </div>
+            
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    xintegrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+    crossorigin="anonymous"></script>
+</body>
+
+</html>
+

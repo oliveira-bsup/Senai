@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Exemplo de Adicionar Itens</title>
+    <style>
+        /* Apenas para ficar mais bonito */
+        body { font-family: sans-serif; padding: 20px; }
+        #minhaLista {
+            border: 1px solid #ccc;
+            padding: 10px;
+            min-height: 50px;
+            background-color: #f9f9f9;
+        }
+        li { margin-top: 5px; }
+    </style>
+</head>
+<body>
+
+    <h2>Minha Lista de Tarefas</h2>
+
+    <input type="text" id="itemInput" placeholder="Digite uma nova tarefa">
+    <button id="addBotao">Adicionar</button>
+
+    <p>Itens a fazer:</p>
+    <ul id="minhaLista">
+        </ul>
+
+    <script>
+        // 3. O JAVASCRIPT
+
+        // --- Passo 1: Selecionar os elementos ---
+        const inputTarefa = document.getElementById('itemInput');
+        const botaoAdicionar = document.getElementById('addBotao');
+        const listaTarefas = document.getElementById('minhaLista');
+
+        // --- Passo 2: Adicionar o "ouvinte" de clique no botão ---
+        botaoAdicionar.addEventListener('click', function() {
+            
+            // --- Passo 3.a: Pegar o valor (texto) de dentro do input ---
+            const textoDaTarefa = inputTarefa.value;
+
+            // (Importante!) Verificar se o input não está vazio
+            if (textoDaTarefa.trim() === '') {
+                alert('Por favor, digite algo!');
+                return; // Para a execução da função aqui
+            }
+
+            // --- Passo 3.b: Criar o novo elemento (um item de lista <li>) ---
+            const novoItemLista = document.createElement('li');
+
+            // --- Passo 3.c: Definir o texto do novo item ---
+            novoItemLista.textContent = textoDaTarefa;
+
+            // --- Passo 3.d: Adicionar o novo item <li> dentro da lista <ul> ---
+            listaTarefas.appendChild(novoItemLista);
+
+            // --- (Bônus) Limpar o input e focar nele para a próxima tarefa ---
+            inputTarefa.value = '';
+            inputTarefa.focus();
+        });
+
+    </script>
+
+</body>
+</html>

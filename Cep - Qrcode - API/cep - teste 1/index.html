@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!-- Exemplo da consulta da api viacep-->
+     <div>
+        <h1>Busca Cep</h1>
+        <input type="text" name="cep" id="cep" placeholder="Digite seu CEP">
+        <button onclick="buscarCEP()">Buscar</button>
+        <p id="texto"></p>
+     </div>
+
+     <script>
+        /* Script para requisitar os dados da api VIaCep*/
+        function buscarCEP(){
+            let input = document.getElementById('cep').value;
+            const ajax = new XMLHttpRequest();
+            ajax.open('GET','https://viacep.com.br/ws/'+ input+'/json');
+            ajax.send();
+            ajax.onload = function(){
+                document.getElementById('texto').innerHTML = this.responseText;
+                let obj = JSON.parse(this.responseText);
+                let bairro = obj.logadouro;
+                let cidade = obj.localidade;
+                let estado = obj.uf;
+            }
+        }
+
+
+
+
+     </script>
+</body>
+</html>

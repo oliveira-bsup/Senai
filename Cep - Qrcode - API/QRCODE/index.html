@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QRCODE</title>
+    <style>
+        body{
+            background-color: #f5f5f5;
+            font-family: Arial, Helvetica, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px;
+        }
+        .card{
+            background-color: white;
+            width: 320px;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0px 4px 6px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+        input{
+            width: 90%;
+            padding: 10px;
+            font-size: 16px;
+            border-radius: 10px;
+            outline: none;
+            border: 1px solid #ccc;
+        }
+        button{
+            background-color: #2196F3;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover{
+            background-color: #1976e9;
+        }
+        #qrcode{
+            margin-top: 10px;
+            width: 200px;
+            height: 200px;
+
+        }
+    </style>
+</head>
+<body>
+    <!-- qrcode apartir da api externa -->
+    <div class="card">
+        <h2>QRcode api</h2>
+        <input type="text" id="linkInput" placeholder="Digite o link...">
+        <button id="gerarBtn">Gerar QRCode</button>
+        <img id="qrcode" src="" alt="seu qrcode aqui">
+    </div>
+
+    <script>
+        // carrega qrcode de api externa
+        const input = document.getElementById("linkInput");
+        const btn = document.getElementById("gerarBtn");
+        const img = document.getElementById("qrcode");
+
+        // funcao geradora
+        async function gerarQRCode() {
+            const texto = input.value.trim();
+            if(texto === ""){
+                alert("Por favor, digite um texto ou link");
+                return;
+            }
+            /****************************************
+             * data -> recebe texto
+             * size -> tamanho imagem
+             * bgcolor -> fundo
+             * color -> codigo
+             * ecc -> L,M,Q,H
+             * margin -> pixel
+             * format -> png, svg, eps, gif
+             * charset-source -> caracteres
+             * charset-target - > codificacao usada
+             * download -> baixa o QRcode
+             * el -> tipo do QRcode
+             * style -> efeito visual
+             * logo -> adiciona uma imagem dento do QRcode
+             * bgcolor_transparent -> define fundo transparente
+             *  
+            *****************************************/
+            // define as configuracoes do qrcode
+            const apiURL = "https://api.qrserver.com/v1/create-qr-code/";
+            const params = new URLSearchParams({
+                data : texto,
+                size : "200x200",
+                margin : 10,
+                format: "jpeg",
+                bgcolor : "ffffff",
+                color : "000000",
+                ecc : "H"
+            });
+            try{
+            // conexao api
+            const response = await fetch(`${apiURL}?${params.toString()}`);
+            //if(!response.ok) throw new Error("Erro ao gerar o qrcode");
+                // salva o qrcode gerado e exibe no docunto
+                const blob = await response.blob();
+                const imageUrl = URL.createObjectURL(blob);
+                img.src = imageUrl;
+            }
+            catch(error){
+                console.error(error);
+                alert("Não foi possível gerar o Qr code");
+            }
+             
+        }
+        // configura o botao para gerar o qrcode
+        btn.addEventListener("click", gerarQRCode);
+
+        // configura pra aceitar o enter
+        input.addEventListener("keypress", (e) => {
+            if(e.key === "Enter"){
+                gerarQRCode();
+            }
+        }); 
+    </script>
+</body>
+</html>
