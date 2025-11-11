@@ -10,29 +10,68 @@
         integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
     <title>Document</title>
     <style>
+        * {
+            box-sizing: border-box;
+            padding: 0px;
+            margin: 0px;
+        }
+
         #map {
-            height: 580px;
+            width: 500px;
+            height: 500px;
+            padding: 10px;
+            margin: 50px;
+            border: 4px solid black;
+        }
+
+        body {
+            width: 100vw;
+            height: 100vh;
+            padding: 30px;
+        }
+
+        main {
+            width: 100%;
+            height: 100%;
+            justify-items: center;
+            padding: 100px;
+            background-image: radial-gradient(#163E73);
         }
     </style>
 </head>
 
 <body>
-    <div id="map"></div>
+
+    <main>
+        <h1 style="color: red;">Mapa das Om</h1>
+        <div id="map"></div>
+        <h2 style="color: rgb(205, 29, 29); margin-bottom: 30px;">Oms Marcadas</h2>
+        <p style="color: aliceblue; font-size: 21px;">
+            3º B Bup / 11ª Cia Com Mec / 10ª B Log/ 12º RC Mec / 3º BPE / 3º GAAAE / 3º B Log
+        </p>
+    </main>
+
+
+
+
+
     <script>
-        var map = L.map('map').setView([51.505, -0.09], 13);
-        //Direitos autorais
+        var map = L.map('map').setView([-29.49528030957683, -55.200374506926934], 6.4);
+
+        //Mapa e Direitos autorais - Maximo de Zoom que o usuario pode dar
         L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
             maxZoom: 19,
             attribution: '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>'
         }).addTo(map);
-        var marker = L.marker([-29.892002, -51.277140]).addTo(map);
 
-        var circle = L.circle([51.500, -0.1], {
-            color: 'red',
-            fillColor: '#f03',
-            fillOpacity: 0.9,
-            radius: 1000
-        }).addTo(map);
+        let Bsup = L.marker([-29.892002, -51.277140]).addTo(map).bindPopup('3º B Bup');
+        let CiaComMec = L.marker([-29.194260481739818, -54.87880106122247]).addTo(map).bindPopup('11ª Cia Com Mec');
+        let log10 = L.marker([-29.77419027506075, -55.8035366746956]).addTo(map).bindPopup('10ª B Log');
+        let BeCmbBld = L.marker([-32.56355179852956, -53.36865303226689]).addTo(map).bindPopup('12º RC Mec');
+        let bpe = L.marker([-30.063639121873855, -51.22296360352109]).addTo(map).bindPopup('3º BPE');
+        let blog3 = L.marker([-31.328980261378124, -54.09811965929803]).addTo(map).bindPopup('3º B Log');
+        let gaa = L.marker([-29.174037751584297, -51.19228414403041]).addTo(map).bindPopup('3º GAAAE');
+
     </script>
 
 </body>
