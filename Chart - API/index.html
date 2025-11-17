@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+
+
+
+
+    </style>
+
+
+
+</head>
+
+
+
+<body>
+    <h1 class="title">CHART</h1>
+    <div>
+        <canvas id="myChart"></canvas>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        const ctx = document.getElementById('myChart');
+        let candidato1 = 12; 
+        let candidato2 = 5;
+        let candidato3 = 6;
+        let candidato4 = 15;
+        let candidato5 = 4;
+        let candidato6 = 8;
+
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['lula', 'bolsonaro', 'Figueiro', 'Dilma', 'Tremer', 'Padre'],
+                datasets: [{
+                    label: '# of Votes',
+                    data: [candidato1,candidato2,candidato3,candidato4,candidato5,candidato6],
+                    borderWidth: 10,
+                    backgroundColor: 'rgba(10, 120, 20, 1)',
+                    borderColor: 'rgba(12,0,0,9)'
+                }]
+                
+            },
+            options: {
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+    </script>
+
+
+
+
+</body>
+
+</html>

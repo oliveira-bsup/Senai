@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <h2>Grafico de exemplo</h2>
+    <canvas id="grafico"></canvas>
+
+    <script>
+        async function carregaDados() {
+            // Faz uma requisicao a API
+            const resposta = await fetch("https://dummyjson.com/products")
+            const dados = await resposta.json(); // Converte os dados de texto para objeto
+            const nomes = dados.products.map(p => p.title); // Pega a propriedade title e coloca no ARRY
+            const ratings = dados.products.map(p => p.rating); // Pega a propriedade rating e coloca no ARRAy
+            //***********************************************************************************************//
+
+            // MONTA O GRAFICO
+            new Chart(document.getElementById("grafico"), {
+                type: 'bar',
+                data: {
+                    labels: nomes,
+                    datasets: [{
+                        label: '# of Votes',
+                        data: ratings,
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+        }
+        carregaDados();
+    </script>
+
+</body>
+
+</html>
